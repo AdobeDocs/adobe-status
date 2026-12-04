@@ -1231,13 +1231,12 @@ paths:
         
         In the response, each Product has id, name, product offerings (if any), regions and event types.
         > Exception: For three products, Acrobat Sign, Adobe Connect and Adobe Marketo Engage, 
-        subscriptions are managed at environment level instead of regions.
-         The attribute "regions" will have environment values for these products.<br /> As all offerings might not be available in all environments, the product offerings(if any) will have an extra detail named regions which has environment values specific to the offering.
+        subscriptions are managed at environment level instead of regions. The attribute “regions” will have environment values for these products and their product offerings.
       operationId: subscriptionCatalogUsingGET
       parameters:
         - name: productIds
           in: query
-          description: List of product ids for which details are to be retrieved.
+          description: List of product ids to retrieve details of specific products.
           style: form
           explode: true
           schema:
@@ -1246,7 +1245,7 @@ paths:
               type: string
         - name: productName
           in: query
-          description: Partial or complete product name for which details are to be retrieved..
+          description: Partial or complete product name to retrieve details of specific products.
           style: form
           explode: true
           schema:
@@ -1464,7 +1463,7 @@ paths:
         - Event Subscriptions
       summary: All Ongoing Events
       description: >-
-        List all ongoing issues and maintenances grouped by unique event and the products impacted by the event.
+        List all ongoing events(issues and maintenances) grouped by event and the products impacted by the event.
       operationId: allOngoingEventsUsingGET
       parameters:
         - name: productIds

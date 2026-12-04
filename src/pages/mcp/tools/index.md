@@ -11,7 +11,7 @@ We recommend calling `get_status_summary` first to get a high-level view before 
 
 ## get_status_summary
 
-High-level dashboard: open incident counts by impact/cloud/product/region, plus active and scheduled maintenance counts. No parameters.
+High-level summary: open incident counts by impact/cloud/product/region, plus active and scheduled maintenance counts. No parameters.
 
 **Example call:**
 
@@ -54,8 +54,9 @@ The Adobe Status services registry — the clouds → products → offerings →
 | `environment_id` / `environment_name` | Filter by environment. `environment_id` is the only environment identifier you need — pass it straight into `create_subscription`'s `environments` list to subscribe. |
 | `region_id` | Filter by region |
 | `show_environment` | Boolean |
-| `entity_type` | `clouds`/`products`/`product_offerings`/`services`/`environments`/`regions`/`all` |
+| `entity_type` | `clouds`/`products`/`offerings`/`services`/`environments`/`regions`/`all` |
 | `include_hierarchy` | Default `true` |
+| `include_environment_ids` | Default `true`. Some products (e.g. Marketo, Acrobat Sign) have services with hundreds of environment IDs — set to `false` to replace that list with a single `environment_count` instead. |
 
 **Example call:**
 
@@ -113,10 +114,10 @@ Public Adobe Status incidents and maintenance events, with filtering. Use `get_s
 | Parameter | Description |
 |---|---|
 | `event_id` | Filter by a specific event |
-| `event_type` | `incident`, `maintenance`, or `announcement` |
+| `event_type` | `incident` or `maintenance` |
 | `cloud_id` / `cloud_name` | Filter by cloud |
 | `product_id` / `product_name` | Filter by product |
-| `status` | Maintenance: `scheduled`/`started`/`completed`. Incidents: `opened`/`closed`/`dismissed` |
+| `status` | Incidents: `opened`/`closed`. Maintenance: `scheduled`/`started`/`completed` |
 | `start_time_from` / `start_time_to` | ISO 8601 range |
 | `end_time_from` / `end_time_to` | ISO 8601 range |
 | `impact` | Incidents: `potential`/`major`/`minor`/`trivial`. Maintenance: `normal`/`urgent` |

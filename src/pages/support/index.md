@@ -3,7 +3,7 @@ title: Support - Status API
 description: This is the support page of the Status API 
 ---
 
-<Hero slots="heading, text" background="rgb(19, 93, 183)"/>
+<Hero slots="heading, text"/>
 
 # Adobe Status 1.0 API Support
 

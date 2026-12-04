@@ -1,0 +1,4 @@
+/* These pages have little hero text, so shrink the default 272px banner */
+body.compact-hero section[class*='spectrum--dark']:has(h1) {
+  height: var(--spectrum-global-dimension-size-2000) !important;
+}

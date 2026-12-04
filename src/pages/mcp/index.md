@@ -23,11 +23,8 @@ Adobe Status MCP server exposes Adobe Status data — incidents and maintenance,
 
 Adobe Status MCP server uses the same data that powers status.adobe.com and the Adobe Status API, and makes it available as callable tools instead of REST endpoints.
 
-Adobe Status MCP server supports two transports:
+Adobe hosts and manages the server for you at `https://statusmcp.adobe.io/mcp/` — there's nothing to install or run yourself.
 
-* **stdio** — for local clients such as Claude Desktop or Cursor, run as a subprocess.
-* **streamable-http** — mounted at `/mcp` inside a FastAPI app, for shared/hosted deployments.
-
-See [Get Started](/adobe-status/mcp/get-started/) for installation and running the server, [Tools Reference](/adobe-status/mcp/tools/) for the full list of tools and parameters, and [Authentication](/adobe-status/mcp/authentication/) for how the subscription tools authenticate.
+See [Get Started](/adobe-status/mcp/get-started/) for how to connect your MCP client, [Tools Reference](/adobe-status/mcp/tools/) for the full list of tools and parameters, and [Authentication](/adobe-status/mcp/authentication/) for how the subscription tools authenticate.
 
 <div style={{ height: '24px' }} />

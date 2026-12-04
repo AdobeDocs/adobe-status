@@ -59,17 +59,6 @@ module.exports = {
       {
         title: 'Authentication',
         path: '/mcp/authentication/'
-      },
-      {
-        title: 'Overview',
-        path: '/support/',
-        header: true,
-        pages: [
-          {
-            title: 'FAQ',
-            path: '/support/'
-          }
-        ]
       }
     ]
   },

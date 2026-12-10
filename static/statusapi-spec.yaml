@@ -433,6 +433,18 @@ paths:
           schema:
             type: string
             format: date
+        - name: updateStart
+          in: query
+          description: Retrieve the events updated from updateStart timestamp (Unix epoch seconds).
+          schema:
+            type: integer
+            format: int64
+        - name: updateEnd
+          in: query
+          description: Retrieve the events updated before updateEnd timestamp (Unix epoch seconds).
+          schema:
+            type: integer
+            format: int64
         - name: eventTypes
           in: query
           description: List of eventTypes for which you want to retrieve the events.
@@ -445,9 +457,15 @@ paths:
             type: string
         - name: status
           in: query
-          description: Status of event which you want to retrieve the events.
+          description: Retrieve the events with the given status.
           schema:
-            type: enum
+            type: string
+            enum:
+              - Opened
+              - Closed
+              - Scheduled
+              - Started
+              - Completed
         - name: myEvents
           in: query
           description: Fetch list of events based on your entitlements and subscription preferences.
@@ -487,7 +505,7 @@ paths:
           label: CLI
           source: >-
             curl --location --request GET
-            'https://status.adobe.io/api/v1/events?cloudIds=<string>&environmentIds=<string>&from=<date>&offeringIds=<string>&productIds=<string>&regionIds=<string>&search=<string>&serviceIds=<string>&to=<date>&myEvents=<boolean>' \
+            'https://status.adobe.io/api/v1/events?cloudIds=<string>&environmentIds=<string>&from=<date>&offeringIds=<string>&productIds=<string>&regionIds=<string>&search=<string>&serviceIds=<string>&to=<date>&updateStart=<epoch>&updateEnd=<epoch>&myEvents=<boolean>' \
             --header 'Authorization: Bearer <token>' --header 'x-api-key: <key>' --header 'x-user-token: <user_token>'
         - lang: JavaScript
           label: JavaScript
@@ -574,6 +592,18 @@ paths:
           schema:
             type: string
             format: date
+        - name: updateStart
+          in: query
+          description: Retrieve the events updated from updateStart timestamp (Unix epoch seconds).
+          schema:
+            type: integer
+            format: int64
+        - name: updateEnd
+          in: query
+          description: Retrieve the events updated before updateEnd timestamp (Unix epoch seconds).
+          schema:
+            type: integer
+            format: int64
         - name: eventTypes
           in: query
           description: List of eventTypes for which you want to retrieve the events.
@@ -586,9 +616,12 @@ paths:
             type: string
         - name: status
           in: query
-          description: Status of event which you want to retrieve the events.
+          description: Retrieve the incidents with the given status.
           schema:
-            type: enum
+            type: string
+            enum:
+              - Opened
+              - Closed
         - name: myEvents
           in: query
           description: Fetch list of events based on your entitlements and subscription preferences.
@@ -720,6 +753,18 @@ paths:
           schema:
             type: string
             format: date
+        - name: updateStart
+          in: query
+          description: Retrieve the events updated from updateStart timestamp (Unix epoch seconds).
+          schema:
+            type: integer
+            format: int64
+        - name: updateEnd
+          in: query
+          description: Retrieve the events updated before updateEnd timestamp (Unix epoch seconds).
+          schema:
+            type: integer
+            format: int64
         - name: locale
           in: query
           description: Language of the message.
@@ -727,9 +772,13 @@ paths:
             type: string
         - name: status
           in: query
-          description: Status of event which you want to retrieve the maintenance.
+          description: Retrieve the maintenance with the given status.
           schema:
-            type: enum
+            type: string
+            enum:
+              - Scheduled
+              - Started
+              - Completed
         - name: myEvents
           in: query
           description: Fetch list of events based on your entitlements and subscription preferences.
@@ -2556,24 +2605,24 @@ components:
     GlobalCommsHistoryDto:
       title: GlobalCommsHistoryDto
       type: object
-      properties:
+      properties: 
         id:
           type: string
-        messageToken:
+        messageToken: 
           type: string
-        titleToken:
+        titleToken: 
           type: string
-        message:
+        message: 
           type: string
         title:
           type: string
-        messageTime:
+        messageTime: 
           type: string
         status:
           type: string
           enum:
             - Opened
-            - Closed
+            - Closed   
     GlobalCommCloudDto:
       title: GlobalCommCloudDto
       type: object
